@@ -54,13 +54,13 @@ export function BrazilPresenceMap({
       </svg>
 
       {hovered && (
-        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap rounded-controle border border-borda-card bg-superficie px-3 py-1 text-apoio font-semibold text-texto shadow-camada">
+        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap rounded-controle border border-borda-card bg-superficie px-3 py-1 text-micro font-semibold text-texto shadow-camada">
           {hovered.name}
           {hovered.value !== undefined ? `: ${formatNumber(hovered.value)} ${unitLabel}` : ': sem dado'}
         </div>
       )}
 
-      <div className="mt-3 flex items-center justify-center gap-2 text-apoio text-texto-sub">
+      <div className="mt-3 flex items-center justify-center gap-2 font-mono text-micro text-texto-sub">
         <span>menos</span>
         <span className="flex h-2 w-16 overflow-hidden rounded-marca">
           {[0.15, 0.35, 0.55, 0.75, 1].map((t) => (

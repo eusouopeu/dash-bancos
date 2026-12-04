@@ -104,11 +104,11 @@ function Panel({
     <Cartao className={`p-6 ${className}`}>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="flex items-center gap-2 text-corpo font-semibold text-texto">
+          <h2 className="flex items-center gap-2 text-chamada font-semibold text-texto">
             {title}
             {info && <Info titulo="Como ler">{info}</Info>}
           </h2>
-          {note && <p className="mt-1 text-apoio text-texto-sub">{note}</p>}
+          {note && <p className="mt-1 text-micro text-texto-sub">{note}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
@@ -210,7 +210,7 @@ export function PanoramaGeral() {
         </div>
 
         <div>
-          <p className="rotulo mb-4">Séries históricas · {YEARS[0]}–{YEARS[YEARS.length - 1]}</p>
+          <p className="titulo-especial mb-4">Séries históricas · {YEARS[0]}–{YEARS[YEARS.length - 1]}</p>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             <ChartPanel title="ROA" unit="% ao ano">
               <ROALineChart />

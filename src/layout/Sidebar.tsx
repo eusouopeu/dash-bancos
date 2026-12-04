@@ -50,7 +50,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <br />
           propriedade bancária
         </p>
-        <p className="mt-2 text-apoio text-texto-sub">2022 — 2025</p>
+        <p className="mt-2 font-mono text-micro text-texto-sub">2022 — 2025</p>
       </div>
 
       <nav className="flex flex-1 flex-col gap-7">
@@ -98,7 +98,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 style={{ backgroundColor: COR_INSTITUICAO[inst.id] }}
               />
               <span className="text-apoio font-semibold text-texto">{inst.shortName}</span>
-              <span className="truncate text-apoio text-texto-sub">{inst.category}</span>
+              <span className="truncate text-micro text-texto-sub">{inst.category}</span>
             </li>
           ))}
         </ul>

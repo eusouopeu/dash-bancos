@@ -12,7 +12,7 @@ export function PresenceHighlights({ items }: PresenceHighlightsProps) {
           <span className="text-apoio leading-snug text-texto-sub">{item.label}</span>
           <span className="flex shrink-0 items-baseline gap-1.5 text-right">
             <span className="text-corpo font-semibold text-texto">{item.stat}</span>
-            <span className="text-apoio text-texto-sub">{item.asOf}</span>
+            <span className="font-mono text-micro text-texto-sub">{item.asOf}</span>
           </span>
         </li>
       ))}

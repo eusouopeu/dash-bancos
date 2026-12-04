@@ -22,7 +22,7 @@ export function Selo({ children, tom = 'forte', className = '' }: { children: Re
     neutro: 'bg-selo-neutro text-sobre-destaque',
   }
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-apoio font-semibold leading-none ${tons[tom]} ${className}`}>
+    <span className={`inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 font-mono text-micro font-semibold leading-none ${tons[tom]} ${className}`}>
       {children}
     </span>
   )
@@ -128,7 +128,7 @@ export function Kpi({
 }) {
   return (
     <Cartao destaque={destaque} className="flex flex-col p-6">
-      <p className={`flex items-center gap-2 text-apoio font-semibold ${destaque ? 'text-sobre-destaque-2' : 'text-texto-sub'}`}>
+      <p className={`flex items-center gap-2 font-mono text-micro font-semibold uppercase ${destaque ? 'text-sobre-destaque-2' : 'text-texto-sub'}`}>
         {rotulo}
         {info && <Info titulo="Como ler">{info}</Info>}
       </p>
@@ -137,7 +137,7 @@ export function Kpi({
         {valor}
         {unidade && <span className="text-unidade font-semibold">&nbsp;{unidade}</span>}
       </p>
-      {detalhe && <div className={`mt-2 text-apoio ${destaque ? 'text-sobre-destaque-2' : 'text-texto-sub'}`}>{detalhe}</div>}
+      {detalhe && <div className={`mt-2 text-micro ${destaque ? 'text-sobre-destaque-2' : 'text-texto-sub'}`}>{detalhe}</div>}
     </Cartao>
   )
 }
@@ -209,12 +209,12 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem,
           style={{ transform: 'none' }}
           className="min-w-0 flex-1 cursor-pointer text-left after:absolute after:inset-0 after:content-['']"
         >
-          <span className="block text-corpo font-semibold text-sobre-destaque">{titulo}</span>
+          <span className="block text-chamada font-semibold text-sobre-destaque">{titulo}</span>
           {subtitulo && <span className="mt-1 block text-apoio text-sobre-destaque-2">{subtitulo}</span>}
         </button>
         {acao && <div className="relative z-10 order-last w-full sm:order-none sm:w-auto">{acao}</div>}
         <span aria-hidden className="pointer-events-none flex shrink-0 items-center gap-3">
-          {contagem != null && <span className="rounded-full bg-superficie px-3 py-1 text-apoio font-semibold text-texto-sub">{contagem}</span>}
+          {contagem != null && <span className="rounded-full bg-superficie px-3 py-1 font-mono text-micro font-semibold text-texto-sub">{contagem}</span>}
           <svg viewBox="0 0 20 20" className={`h-5 w-5 text-sobre-destaque transition-transform ${ativo ? 'rotate-180' : ''}`} fill="currentColor">
             <path fillRule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />
           </svg>
@@ -231,10 +231,10 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem,
    legenda acima e centralizada. */
 export const GRAFICO = {
   grade: 'var(--cinza-200)',
-  eixo: { fontSize: 12, fill: 'var(--texto-sub)', fontFamily: 'Montserrat, system-ui, sans-serif' },
+  eixo: { fontSize: 12, fill: 'var(--texto-sub)', fontFamily: 'IBM Plex Mono, ui-monospace, monospace' },
   series: ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)', 'var(--serie-4)'],
   primaria: 'var(--primaria)',
-  legenda: { verticalAlign: 'top', align: 'center', iconType: 'circle', iconSize: 8, wrapperStyle: { fontSize: 14, paddingBottom: 8, color: 'var(--texto-sub)' } },
+  legenda: { verticalAlign: 'top', align: 'center', iconType: 'circle', iconSize: 8, wrapperStyle: { fontSize: 'var(--tam-micro)', paddingBottom: 8, color: 'var(--texto-sub)' } },
 } as const
 
 /* Legenda própria, para gráficos que não usam a do Recharts: acima do gráfico e centralizada na linha. */
@@ -242,7 +242,7 @@ export function Legenda({ itens }: { itens: { nome: ReactNode; cor: string }[] }
   return (
     <ul className="mb-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
       {itens.map((it, i) => (
-        <li key={i} className="flex items-center gap-2 text-apoio text-texto-sub">
+        <li key={i} className="flex items-center gap-2 text-micro text-texto-sub">
           <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: it.cor }} />
           {it.nome}
         </li>
@@ -276,7 +276,7 @@ export function CartaoGrafico({ titulo, conclusao, explicacao, rotulo, acao, chi
       {rotulo && <p className="rotulo mb-2">{rotulo}</p>}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="flex items-center gap-2 text-corpo font-semibold text-texto">
+          <h3 className="flex items-center gap-2 text-chamada font-semibold text-texto">
             {titulo}
             {explicacao && <Info titulo="Como ler">{explicacao}</Info>}
           </h3>
@@ -294,12 +294,12 @@ export function TituloPagina({ numero, titulo, selo, subtitulo, acoes }: { numer
   return (
     <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-titulo-pagina font-bold text-texto">
+        <h1 className="font-serif text-titulo-pagina font-bold text-texto">
           {numero != null && <span className="text-primaria">{numero}&nbsp;&nbsp;</span>}
           {titulo}
           {selo && <Selo className="ml-3 align-middle">{selo}</Selo>}
         </h1>
-        {subtitulo && <div className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{subtitulo}</div>}
+        {subtitulo && <div className="mt-2 max-w-(--largura-leitura) text-chamada text-texto-sub">{subtitulo}</div>}
       </div>
       {acoes && <div className="flex flex-wrap items-center gap-2">{acoes}</div>}
     </header>

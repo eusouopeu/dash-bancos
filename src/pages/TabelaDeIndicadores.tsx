@@ -115,7 +115,7 @@ function YearTable({ year }: { year: number }) {
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-titulo font-bold text-texto">
+        <h2 className="font-serif text-titulo font-bold text-texto">
           <span className="rotulo mr-3 align-middle">Exercício</span>
           {year}
         </h2>

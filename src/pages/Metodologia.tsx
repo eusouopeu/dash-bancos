@@ -32,7 +32,7 @@ const ICONS: Record<Formula['icon'], Icon> = {
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <header>
-      <h2 className="text-titulo font-bold text-texto">{title}</h2>
+      <h2 className="font-serif text-titulo font-bold text-texto">{title}</h2>
       <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{subtitle}</p>
     </header>
   )
@@ -42,11 +42,11 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle: string })
 function Fraction({ numerator, denominator, factor }: Pick<Formula, 'numerator' | 'denominator' | 'factor'>) {
   return (
     <div className="flex items-center justify-center gap-2.5 rounded-controle bg-fundo px-4 py-5">
-      <div className="text-center text-apoio leading-relaxed text-texto">
+      <div className="text-center font-mono text-apoio leading-relaxed text-texto">
         <span className="block border-b border-borda-forte px-2 pb-1">{numerator}</span>
         <span className="block px-2 pt-1">{denominator}</span>
       </div>
-      {factor && <span className="text-apoio text-texto-sub">{factor}</span>}
+      {factor && <span className="font-mono text-micro text-texto-sub">{factor}</span>}
     </div>
   )
 }
@@ -69,9 +69,9 @@ function FormulaCard({ formula }: { formula: Formula }) {
       <div className="mb-4 flex items-start gap-2.5">
         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primaria" aria-hidden />
         <div className="min-w-0">
-          <h3 className="text-corpo font-semibold leading-snug text-texto">{formula.name}</h3>
+          <h3 className="text-chamada font-semibold leading-snug text-texto">{formula.name}</h3>
           {formula.abbr && (
-            <p className="mt-0.5 text-apoio text-texto-sub">{formula.abbr}</p>
+            <p className="mt-0.5 font-mono text-micro text-texto-sub">{formula.abbr}</p>
           )}
         </div>
       </div>
@@ -85,7 +85,7 @@ function FormulaCard({ formula }: { formula: Formula }) {
       <p className="mt-4 text-apoio leading-relaxed text-texto-sub">{formula.meaning}</p>
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-borda pt-4">
-        <span className="text-apoio text-texto-sub">{formula.unit}</span>
+        <span className="font-mono text-micro text-texto-sub">{formula.unit}</span>
         <DirectionBadge better={formula.better} />
       </div>
     </article>
@@ -148,7 +148,7 @@ export function Metodologia() {
               return (
                 <section key={group.title} className="rounded-card border border-borda-card bg-superficie p-6">
                   <div className="mb-4 border-b border-borda pb-3.5">
-                    <h3 className="flex items-center gap-2 text-corpo font-semibold text-texto">
+                    <h3 className="flex items-center gap-2 text-chamada font-semibold text-texto">
                       {group.institution && (
                         <span
                           className="h-2 w-2 rounded-full"

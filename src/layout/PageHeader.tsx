@@ -19,13 +19,13 @@ export function PageHeader({ title, subtitle, meta, rotulo, actions }: PageHeade
   return (
     <div className="flex flex-wrap items-end justify-between gap-4 border-b border-borda bg-barra px-6 pb-6 pt-8 lg:px-10">
       <div className="min-w-0">
-        {rotulo && <p className="rotulo mb-2">{rotulo}</p>}
-        <h1 className="text-titulo-pagina font-bold text-texto">
+        {rotulo && <p className="titulo-especial mb-2">{rotulo}</p>}
+        <h1 className="font-serif text-titulo-pagina font-bold text-texto">
           {numero > 0 && <span className="text-primaria">{numero}&nbsp;&nbsp;</span>}
           {title}
         </h1>
-        {subtitle && <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{subtitle}</p>}
-        {meta && <p className="mt-1 text-apoio text-texto-sub">{meta}</p>}
+        {subtitle && <p className="mt-2 max-w-(--largura-leitura) text-chamada text-texto-sub">{subtitle}</p>}
+        {meta && <p className="mt-1 font-mono text-micro text-texto-sub">{meta}</p>}
       </div>
       {actions && <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

@@ -37,23 +37,23 @@ export function InstitutionCard({ institution, latest, year, agencias }: Institu
 
       {latest ? (
         <>
-          <p className="mt-4 text-apoio font-semibold text-texto-sub">Ativos totais</p>
+          <p className="mt-4 font-mono text-micro font-semibold uppercase text-texto-sub">Ativos totais</p>
           <p className="mt-1 text-numero-chave font-bold text-texto">
             <Reais milhoes={latest.ativosTotais} />
           </p>
           <dl className="mt-4 grid grid-cols-1 gap-4 border-t border-borda pt-4 @[288px]:grid-cols-[35%_65%]">
             <div>
-              <dt className="text-apoio text-texto-sub">Agências</dt>
+              <dt className="font-mono text-micro uppercase text-texto-sub">Agências</dt>
               <dd className="mt-1 text-subtitulo font-semibold text-texto">{formatNumber(agencias)}</dd>
             </div>
             <div>
-              <dt className="text-apoio text-texto-sub">Carteira de crédito</dt>
+              <dt className="font-mono text-micro uppercase text-texto-sub">Carteira de crédito</dt>
               <dd className="mt-1 text-subtitulo font-semibold text-texto">{formatBRLBillions(latest.carteiraCredito)}</dd>
             </div>
           </dl>
         </>
       ) : (
-        <p className="mt-4 border-t border-borda pt-4 text-apoio text-texto-sub">
+        <p className="mt-4 border-t border-borda pt-4 text-micro text-texto-sub">
           Sem dado de fechamento auditado para {year} — ver metodologia.
         </p>
       )}

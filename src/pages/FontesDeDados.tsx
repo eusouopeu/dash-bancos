@@ -24,7 +24,7 @@ function ReferenceEntry({ item }: { item: Reference }) {
         . Acesso em: {item.accessedAt}.
       </p>
       {item.note && (
-        <p className="mt-1.5 text-apoio leading-relaxed text-texto-sub">{item.note}</p>
+        <p className="mt-1.5 font-mono text-micro leading-relaxed text-texto-sub">{item.note}</p>
       )}
     </li>
   )
@@ -41,7 +41,7 @@ export function FontesDeDados() {
       />
       <main className="mx-auto max-w-4xl space-y-12 px-6 py-8 pb-24 lg:px-10 lg:pb-12">
         <header>
-          <h2 className="text-titulo font-bold text-texto">Fontes de dados</h2>
+          <h2 className="font-serif text-titulo font-bold text-texto">Fontes de dados</h2>
           <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">
             Todo número deste painel vem de um dos documentos abaixo. As referências seguem a ABNT
             NBR 6023:2018 e estão agrupadas pela instituição de origem.
@@ -54,7 +54,7 @@ export function FontesDeDados() {
           return (
             <section key={group.id} className="space-y-4">
               <div>
-                <p className="rotulo">{group.title}</p>
+                <p className="titulo-especial">{group.title}</p>
                 <p className="mt-2 max-w-(--largura-leitura) text-apoio text-texto-sub">
                   {group.intro}
                 </p>
@@ -68,7 +68,7 @@ export function FontesDeDados() {
           )
         })}
 
-        <p className="px-1 text-apoio leading-relaxed text-texto-sub">
+        <p className="px-1 text-micro leading-relaxed text-texto-sub">
           Projeto pessoal de análise financeira, construído a partir de dados públicos. Onde uma
           notícia é usada como referência, ela reproduz o release oficial da instituição — a fonte
           primária correspondente também está listada acima sempre que foi possível localizá-la.

@@ -87,7 +87,7 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
         return (
           <div key={row.key} className="py-4 first:pt-0 last:pb-0">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <h3 className="flex items-center gap-2 text-corpo font-semibold text-texto">
+              <h3 className="flex items-center gap-2 text-chamada font-semibold text-texto">
                 <span>
                   {row.label} <span className="font-normal text-texto-sub">· {row.year}</span>
                 </span>
@@ -98,7 +98,7 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                   {row.hint && <span className="mt-2 block">{row.hint}</span>}
                 </Info>
               </h3>
-              <span className="shrink-0 text-apoio text-texto-sub">
+              <span className="shrink-0 font-mono text-micro text-texto-sub">
                 {row.better === 'max' ? 'maior é melhor' : 'menor é melhor'}
               </span>
             </div>
@@ -125,7 +125,7 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                       </span>
                     )}
                     <span
-                      className={`w-16 shrink-0 text-right text-apoio ${
+                      className={`w-16 shrink-0 text-right font-mono text-apoio ${
                         value === undefined ? 'text-texto-sub' : isBest ? 'font-semibold text-texto' : 'text-texto-2'
                       }`}
                     >
