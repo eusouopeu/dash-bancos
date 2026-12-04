@@ -7,6 +7,7 @@ import {
 import { NavLink } from 'react-router-dom'
 import { INSTITUTIONS } from '../data'
 import { COR_INSTITUICAO } from '../cores'
+import { ThemeToggle } from './ThemeToggle'
 
 export interface NavItem {
   label: string
@@ -43,7 +44,8 @@ export const SECTIONS: NavSection[] = [
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
-      <div className="mb-9 px-1">
+      <div className="mb-9 flex items-start justify-between gap-2 px-1">
+        <div>
         <p className="rotulo">Análise comparativa</p>
         <p className="mt-2 text-corpo font-semibold leading-tight text-texto">
           Três modelos de
@@ -51,6 +53,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           propriedade bancária
         </p>
         <p className="mt-2 font-mono text-micro text-texto-sub">2022 — 2025</p>
+        </div>
+        <ThemeToggle />
       </div>
 
       <nav className="flex flex-1 flex-col gap-7">

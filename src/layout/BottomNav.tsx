@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { SECTIONS } from './Sidebar'
+import { ThemeToggle } from './ThemeToggle'
 
 const ITEMS = SECTIONS.flatMap((section) => section.items)
 
@@ -28,6 +29,7 @@ export function BottomNav() {
           )}
         </NavLink>
       ))}
+      <ThemeToggle variante="barra" />
     </nav>
   )
 }
