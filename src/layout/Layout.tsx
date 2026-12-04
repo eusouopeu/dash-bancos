@@ -4,7 +4,7 @@ import { Sidebar } from './Sidebar'
 
 export function Layout() {
   return (
-    <div className="flex min-h-screen bg-paper">
+    <div className="flex min-h-screen bg-fundo">
       <Sidebar />
       <div className="min-w-0 flex-1">
         <Outlet />

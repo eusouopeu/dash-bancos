@@ -6,6 +6,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { NavLink } from 'react-router-dom'
 import { INSTITUTIONS } from '../data'
+import { COR_INSTITUICAO } from '../cores'
 
 export interface NavItem {
   label: string
@@ -43,19 +44,19 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
       <div className="mb-9 px-1">
-        <p className="eyebrow !text-white/45">Análise comparativa</p>
-        <p className="mt-2 text-[15px] font-semibold leading-tight text-paper">
+        <p className="rotulo">Análise comparativa</p>
+        <p className="mt-2 text-corpo font-semibold leading-tight text-texto">
           Três modelos de
           <br />
           propriedade bancária
         </p>
-        <p className="mt-2 font-mono text-[11px] text-white/45">2022 — 2025</p>
+        <p className="mt-2 text-apoio text-texto-sub">2022 — 2025</p>
       </div>
 
       <nav className="flex flex-1 flex-col gap-7">
         {SECTIONS.map((section) => (
           <div key={section.title}>
-            <p className="eyebrow mb-2.5 px-1 !text-white/40">{section.title}</p>
+            <p className="rotulo mb-2 px-1">{section.title}</p>
             <ul className="space-y-0.5">
               {section.items.map((item) => (
                 <li key={item.to}>
@@ -64,17 +65,17 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     end={item.end}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `group flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors ${
+                      `group flex items-center gap-2 rounded-controle border px-3 py-2 text-apoio transition-colors ${
                         isActive
-                          ? 'bg-white/10 font-semibold text-paper'
-                          : 'font-medium text-white/60 hover:bg-white/5 hover:text-paper'
+                          ? 'border-borda-forte bg-superficie font-semibold text-texto'
+                          : 'border-transparent font-medium text-texto-sub hover:bg-fundo hover:text-texto'
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
                         <item.icon
-                          className={`h-4.5 w-4.5 ${isActive ? 'text-petrol' : 'text-white/40 group-hover:text-white/70'}`}
+                          className={`h-4.5 w-4.5 ${isActive ? 'text-primaria' : 'text-texto-sub group-hover:text-texto'}`}
                         />
                         {item.label}
                       </>
@@ -87,17 +88,17 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </nav>
 
-      <div className="mt-8 border-t border-white/10 pt-4">
-        <p className="eyebrow mb-2.5 px-1 !text-white/40">Legenda</p>
+      <div className="mt-8 border-t border-borda pt-4">
+        <p className="rotulo mb-2 px-1">Legenda</p>
         <ul className="space-y-1.5 px-1">
           {INSTITUTIONS.map((inst) => (
             <li key={inst.id} className="flex items-center gap-2">
               <span
-                className="h-0.5 w-4 shrink-0 rounded-full"
-                style={{ backgroundColor: inst.id === 'bb' ? '#f5f3ee' : inst.color }}
+                className="h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: COR_INSTITUICAO[inst.id] }}
               />
-              <span className="font-mono text-[11px] text-white/70">{inst.shortName}</span>
-              <span className="truncate text-[11px] text-white/35">{inst.category}</span>
+              <span className="text-apoio font-semibold text-texto">{inst.shortName}</span>
+              <span className="truncate text-apoio text-texto-sub">{inst.category}</span>
             </li>
           ))}
         </ul>
@@ -108,7 +109,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="hidden w-64 shrink-0 flex-col bg-ink px-4 py-7 lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-borda bg-barra px-4 py-8 lg:flex">
       <SidebarContent />
     </aside>
   )

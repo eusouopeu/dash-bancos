@@ -1,25 +1,33 @@
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
+import { SECTIONS } from './Sidebar'
 
 interface PageHeaderProps {
   title: string
   subtitle?: string
   meta?: string
-  eyebrow?: string
+  rotulo?: string
   actions?: ReactNode
 }
 
-export function PageHeader({ title, subtitle, meta, eyebrow, actions }: PageHeaderProps) {
+const ROTAS = SECTIONS.flatMap((s) => s.items.map((i) => i.to))
+
+/* Cabeçalho da página em gray-50: rótulo, título com o número da aba em roxo, subtítulo e ações. */
+export function PageHeader({ title, subtitle, meta, rotulo, actions }: PageHeaderProps) {
+  const { pathname } = useLocation()
+  const numero = ROTAS.indexOf(pathname) + 1
   return (
-    <div className="flex flex-wrap items-end justify-between gap-5 border-b border-rule px-6 pb-6 pt-8 lg:px-10">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-borda bg-barra px-6 pb-6 pt-8 lg:px-10">
       <div className="min-w-0">
-        {eyebrow && <p className="eyebrow mb-2.5">{eyebrow}</p>}
-        <h1 className="text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-ink lg:text-[32px]">
+        {rotulo && <p className="rotulo mb-2">{rotulo}</p>}
+        <h1 className="text-titulo-pagina font-bold text-texto">
+          {numero > 0 && <span className="text-primaria">{numero}&nbsp;&nbsp;</span>}
           {title}
         </h1>
-        {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
-        {meta && <p className="mt-1 font-mono text-[11px] text-muted">{meta}</p>}
+        {subtitle && <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{subtitle}</p>}
+        {meta && <p className="mt-1 text-apoio text-texto-sub">{meta}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }

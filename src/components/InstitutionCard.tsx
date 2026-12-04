@@ -1,5 +1,7 @@
 import type { Institution, YearData } from '../data'
 import { formatBRLBillions, formatNumber } from '../format'
+import { COR_INSTITUICAO } from '../cores'
+import { Cartao } from './padrao'
 
 interface InstitutionCardProps {
   institution: Institution
@@ -9,54 +11,52 @@ interface InstitutionCardProps {
   agencias: number
 }
 
+const bilhoes = (valueInMillions: number) =>
+  (valueInMillions / 1_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })
+
+/* Valor em R$ bilhões com o símbolo e o sufixo em metade do tamanho do número. */
+function Reais({ milhoes }: { milhoes: number }) {
+  return (
+    <>
+      <span className="text-unidade font-semibold">R$&nbsp;</span>
+      {bilhoes(milhoes)}
+      <span className="text-unidade font-semibold">&nbsp;bi</span>
+    </>
+  )
+}
+
+/* Indicador da instituição: rótulo, nome, número-chave (ativos totais) e o detalhe abaixo. */
 export function InstitutionCard({ institution, latest, year, agencias }: InstitutionCardProps) {
   return (
-    <div className="relative overflow-hidden rounded-lg border border-rule bg-surface @container">
-      <span
-        className="absolute inset-x-0 top-0 h-[3px]"
-        style={{ backgroundColor: institution.color }}
-        aria-hidden
-      />
-      <div className="px-4 pb-5 pt-6">
-        <div className="min-w-0">
-          {/* A cor da instituição fica na régua superior, não no rótulo: em 10px o
-              laranja não alcança contraste AA sobre branco. */}
-          <p className="eyebrow">{institution.category}</p>
-          <p className="mt-1.5 text-lg font-semibold tracking-[-0.01em] text-ink">
-            {institution.name}
-          </p>
-        </div>
+    <Cartao className="flex flex-col p-6 @container">
+      <p className="rotulo flex items-center gap-2">
+        <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: COR_INSTITUICAO[institution.id] }} />
+        {institution.category}
+      </p>
+      <p className="mt-2 text-subtitulo font-semibold text-texto">{institution.name}</p>
 
-        {latest ? (
-          <>
-            <div className="mt-5">
-              <p className="tnum font-mono text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink">
-                {formatBRLBillions(latest.ativosTotais)}
-              </p>
-              <p className="eyebrow mt-2">Ativos totais</p>
+      {latest ? (
+        <>
+          <p className="mt-4 text-apoio font-semibold text-texto-sub">Ativos totais</p>
+          <p className="mt-1 text-numero-chave font-bold text-texto">
+            <Reais milhoes={latest.ativosTotais} />
+          </p>
+          <dl className="mt-4 grid grid-cols-1 gap-4 border-t border-borda pt-4 @[288px]:grid-cols-[35%_65%]">
+            <div>
+              <dt className="text-apoio text-texto-sub">Agências</dt>
+              <dd className="mt-1 text-subtitulo font-semibold text-texto">{formatNumber(agencias)}</dd>
             </div>
-
-            <dl className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-md bg-rule-soft @[288px]:[grid-template-columns:35%_65%]">
-              <div className="bg-surface px-3 py-2.5">
-                <dt className="eyebrow">Agências</dt>
-                <dd className="tnum mt-1 font-mono text-[17px] font-semibold text-ink">
-                  {formatNumber(agencias)}
-                </dd>
-              </div>
-              <div className="bg-surface px-3 py-2.5">
-                <dt className="eyebrow">Carteira de crédito</dt>
-                <dd className="tnum mt-1 font-mono text-[17px] font-semibold text-ink">
-                  {formatBRLBillions(latest.carteiraCredito)}
-                </dd>
-              </div>
-            </dl>
-          </>
-        ) : (
-          <p className="mt-5 border-t border-rule-soft pt-4 text-xs leading-relaxed text-muted">
-            Sem dado de fechamento auditado para {year} — ver metodologia.
-          </p>
-        )}
-      </div>
-    </div>
+            <div>
+              <dt className="text-apoio text-texto-sub">Carteira de crédito</dt>
+              <dd className="mt-1 text-subtitulo font-semibold text-texto">{formatBRLBillions(latest.carteiraCredito)}</dd>
+            </div>
+          </dl>
+        </>
+      ) : (
+        <p className="mt-4 border-t border-borda pt-4 text-apoio text-texto-sub">
+          Sem dado de fechamento auditado para {year} — ver metodologia.
+        </p>
+      )}
+    </Cartao>
   )
 }

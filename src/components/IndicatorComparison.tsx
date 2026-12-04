@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { QuestionMarkCircleIcon } from '@heroicons/react/24/outline'
 import { INSTITUTIONS, type NumericIndicatorKey, type YearData } from '../data'
 import { formatPercent } from '../format'
+import { COR_INSTITUICAO } from '../cores'
+import { Info } from './padrao'
 
 export interface ComparisonRow {
   label: string
@@ -58,10 +58,8 @@ const INDICATOR_INFO: Record<
  * conforme a direção do indicador (maior ROE é bom; maior inadimplência não é).
  */
 export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
-  const [openKey, setOpenKey] = useState<string | null>(null)
-
   return (
-    <div className="divide-y divide-rule-soft">
+    <div className="divide-y divide-borda">
       {rows.map((row) => {
         const values = INSTITUTIONS.map((inst) => ({
           inst,
@@ -85,43 +83,22 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
           : undefined
 
         const info = INDICATOR_INFO[row.key as keyof typeof INDICATOR_INFO]
-        const isOpen = openKey === row.key
 
         return (
           <div key={row.key} className="py-4 first:pt-0 last:pb-0">
-            <div className="mb-3 flex items-baseline justify-between gap-3">
-              <div className="relative flex items-center gap-1.5">
-                <h3 className="text-[13px] font-semibold text-ink">
-                  {row.label} <span className="font-normal text-muted">· {row.year}</span>
-                </h3>
-                <button
-                  type="button"
-                  aria-label={`O que é ${row.label}`}
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenKey(isOpen ? null : row.key)}
-                  className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
-                >
-                  <QuestionMarkCircleIcon className="h-4 w-4" />
-                </button>
-                {isOpen && (
-                  <>
-                    {/* Backdrop invisível que fecha o popover ao clicar fora. */}
-                    <button
-                      type="button"
-                      aria-hidden
-                      tabIndex={-1}
-                      onClick={() => setOpenKey(null)}
-                      className="fixed inset-0 z-10 cursor-default"
-                    />
-                    <div className="absolute left-0 top-full z-20 mt-2 w-64 rounded-md border border-rule bg-surface p-3 shadow-lg">
-                      <p className="font-mono text-[10px] uppercase tracking-wide text-muted">Fórmula</p>
-                      <p className="tnum mt-1 font-mono text-[11px] text-ink">{info.formula}</p>
-                      <p className="mt-2.5 text-[11px] leading-relaxed text-muted">{info.explanation}</p>
-                    </div>
-                  </>
-                )}
-              </div>
-              <span className="eyebrow shrink-0">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <h3 className="flex items-center gap-2 text-corpo font-semibold text-texto">
+                <span>
+                  {row.label} <span className="font-normal text-texto-sub">· {row.year}</span>
+                </span>
+                <Info titulo={`O que é ${row.label}`}>
+                  <span className="block font-semibold text-texto">Fórmula</span>
+                  <span className="mt-1 block">{info.formula}</span>
+                  <span className="mt-2 block">{info.explanation}</span>
+                  {row.hint && <span className="mt-2 block">{row.hint}</span>}
+                </Info>
+              </h3>
+              <span className="shrink-0 text-apoio text-texto-sub">
                 {row.better === 'max' ? 'maior é melhor' : 'menor é melhor'}
               </span>
             </div>
@@ -132,38 +109,25 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                 const isBest = best && best.inst.id === inst.id
                 return (
                   <li key={inst.id} className="flex items-center gap-3">
-                    <span
-                      className={`w-12 shrink-0 font-mono text-[11px] ${isBest ? '' : 'text-muted'}`}
-                      style={isBest ? { color: inst.color, fontWeight: 600 } : undefined}
-                    >
+                    <span className={`w-12 shrink-0 text-apoio ${isBest ? 'font-semibold text-texto' : 'text-texto-sub'}`}>
                       {inst.shortName}
                     </span>
                     {/* Sem dado não ganha trilho cheio: uma faixa tracejada evita que a
                         ausência seja lida como zero. */}
                     {value === undefined ? (
-                      <span className="h-4 flex-1 rounded-sm border border-dashed border-rule" />
+                      <span className="h-4 flex-1 rounded-marca border border-dashed border-borda-forte" />
                     ) : (
-                      <span className="relative h-4 flex-1 overflow-hidden rounded-sm bg-paper">
+                      <span className="relative h-4 flex-1 overflow-hidden rounded-marca bg-cinza-200">
                         <span
-                          className="absolute inset-y-0 left-0 rounded-sm transition-[width] duration-500 ease-out"
-                          style={{
-                            width: `${width}%`,
-                            backgroundColor: inst.color,
-                          }}
+                          className="absolute inset-y-0 left-0 rounded-marca transition-[width] duration-500 ease-out"
+                          style={{ width: `${width}%`, backgroundColor: COR_INSTITUICAO[inst.id] }}
                         />
                       </span>
                     )}
                     <span
-                      className={`tnum w-16 shrink-0 text-right font-mono ${
-                        value === undefined ? 'text-[10px] text-muted' : 'text-xs'
+                      className={`w-16 shrink-0 text-right text-apoio ${
+                        value === undefined ? 'text-texto-sub' : isBest ? 'font-semibold text-texto' : 'text-texto-2'
                       }`}
-                      style={
-                        value === undefined
-                          ? undefined
-                          : isBest
-                            ? { color: inst.color, fontWeight: 600 }
-                            : { color: '#737373' }
-                      }
                     >
                       {value === undefined
                         ? 'sem dado'
@@ -175,7 +139,6 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                 )
               })}
             </ul>
-            {row.hint && <p className="mt-2.5 text-[11px] leading-relaxed text-muted">{row.hint}</p>}
           </div>
         )
       })}

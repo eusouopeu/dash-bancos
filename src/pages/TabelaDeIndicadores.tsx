@@ -1,6 +1,8 @@
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline'
 import { INSTITUTIONS, RAW_DATA, YEARS, institutionById, type YearData } from '../data'
-import { formatPercent } from '../format'
+import { formatBRLBillions, formatPercent } from '../format'
+import { COR_INSTITUICAO } from '../cores'
+import { Tabela } from '../components/padrao'
 import { PageHeader } from '../layout/PageHeader'
 
 interface Column {
@@ -17,9 +19,8 @@ interface Column {
   csv: (r: YearData) => string
 }
 
-/** Em R$ bilhões, sem símbolo: a unidade está no cabeçalho da coluna. */
-const bi = (valueInMillions: number) =>
-  (valueInMillions / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })
+/** Em R$ bilhões, com a unidade no valor (não no cabeçalho). */
+const bi = (valueInMillions: number) => formatBRLBillions(valueInMillions)
 
 const pct = (value: number | undefined) => (value === undefined ? '—' : formatPercent(value))
 
@@ -112,33 +113,29 @@ function YearTable({ year }: { year: number }) {
   )
 
   return (
-    <section className="overflow-hidden rounded-lg border border-rule bg-surface">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-3.5">
-        <div>
-          <p className="eyebrow">Exercício</p>
-          <h2 className="tnum mt-0.5 font-mono text-lg font-semibold tracking-[-0.01em] text-ink">
-            {year}
-          </h2>
-        </div>
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-titulo font-bold text-texto">
+          <span className="rotulo mr-3 align-middle">Exercício</span>
+          {year}
+        </h2>
         <button
           onClick={() => downloadCsv(year, rows)}
-          className="flex items-center gap-2 rounded-md border border-rule px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:border-petrol hover:text-petrol"
+          className="no-print flex h-11 cursor-pointer items-center gap-2 rounded-controle border border-borda-forte bg-superficie px-4 text-apoio font-semibold text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
         >
-          <ArrowDownTrayIcon className="h-3.5 w-3.5" />
+          <ArrowDownTrayIcon className="h-4 w-4" />
           Baixar CSV
         </button>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+      <Tabela>
+        <table className="tabela">
           <caption className="sr-only">Indicadores financeiros das três instituições em {year}</caption>
           <thead>
-            <tr className="border-b border-rule">
+            <tr>
               {COLUMNS.map((col) => (
-                <th key={col.key} scope="col" className="px-3 py-3 align-bottom">
-                  <span className={`eyebrow block whitespace-nowrap ${col.unit ? 'text-right' : ''}`}>
-                    {col.unit ? `${col.label} (${col.unit})` : col.label}
-                  </span>
+                <th key={col.key} scope="col" className={col.unit ? 'num' : ''}>
+                  {col.fullLabel ?? col.label}
                 </th>
               ))}
             </tr>
@@ -147,25 +144,15 @@ function YearTable({ year }: { year: number }) {
             {rows.map((r) => {
               const inst = institutionById(r.institution)
               return (
-                <tr
-                  key={r.institution}
-                  className="border-b border-rule-soft transition-colors last:border-0 hover:bg-paper/60"
-                >
+                <tr key={r.institution}>
                   {COLUMNS.map((col) => {
                     const isLabel = col.key === 'institution'
                     return (
-                      <td
-                        key={col.key}
-                        className={`whitespace-nowrap px-3 py-2.5 ${
-                          isLabel
-                            ? 'font-medium text-ink'
-                            : 'tnum text-right font-mono text-[13px] text-ink/80'
-                        }`}
-                      >
+                      <td key={col.key} className={isLabel ? 'whitespace-nowrap' : 'num'}>
                         {isLabel && (
                           <span
-                            className="mr-2 inline-block h-2.5 w-0.5 rounded-full align-middle"
-                            style={{ backgroundColor: inst.color }}
+                            className="mr-2 inline-block h-2 w-2 rounded-full align-middle"
+                            style={{ backgroundColor: COR_INSTITUICAO[inst.id] }}
                             aria-hidden
                           />
                         )}
@@ -178,7 +165,7 @@ function YearTable({ year }: { year: number }) {
             })}
           </tbody>
         </table>
-      </div>
+      </Tabela>
     </section>
   )
 }
@@ -187,12 +174,12 @@ export function TabelaDeIndicadores() {
   return (
     <>
       <PageHeader
-        eyebrow="Base completa"
+        rotulo="Base completa"
         title="Tabela de Indicadores"
         subtitle="Um quadro por exercício, com as três instituições lado a lado"
-        meta="Valores em R$ bilhões, exceto percentuais · célula vazia (—) significa dado não divulgado"
+        meta="Célula vazia (—) significa dado não divulgado"
       />
-      <main className="mx-auto max-w-6xl space-y-5 px-6 py-6 pb-24 lg:px-10 lg:pb-8">
+      <main className="mx-auto max-w-6xl space-y-12 px-6 py-8 pb-24 lg:px-10 lg:pb-12">
         {[...YEARS].reverse().map((year) => (
           <YearTable key={year} year={year} />
         ))}

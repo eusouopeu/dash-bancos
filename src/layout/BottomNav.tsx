@@ -5,7 +5,7 @@ const ITEMS = SECTIONS.flatMap((section) => section.items)
 
 export function BottomNav() {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 flex bg-ink lg:hidden">
+    <nav className="no-print fixed inset-x-0 bottom-0 z-40 flex border-t border-borda bg-barra pb-[env(safe-area-inset-bottom)] lg:hidden">
       {ITEMS.map((item) => (
         <NavLink
           key={item.to}
@@ -14,14 +14,14 @@ export function BottomNav() {
           aria-label={item.label}
           title={item.label}
           className={({ isActive }) =>
-            `flex flex-1 flex-col items-center gap-1 py-3 ${isActive ? 'text-petrol' : 'text-white/45'}`
+            `flex flex-1 flex-col items-center gap-1 py-3 ${isActive ? 'text-primaria' : 'text-texto-sub'}`
           }
         >
           {({ isActive }) => (
             <>
               <item.icon className="h-5 w-5" />
               <span
-                className={`h-0.5 w-4 rounded-full ${isActive ? 'bg-petrol' : 'bg-transparent'}`}
+                className={`h-0.5 w-4 rounded-full ${isActive ? 'bg-primaria' : 'bg-transparent'}`}
                 aria-hidden
               />
             </>

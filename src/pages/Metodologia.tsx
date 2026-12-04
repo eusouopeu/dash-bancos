@@ -10,7 +10,9 @@ import {
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline'
 import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/react/20/solid'
-import { ASSUMPTIONS, FORMULAS, LIMITATIONS, institutionById, type Formula } from '../data'
+import { ASSUMPTIONS, FORMULAS, LIMITATIONS, type Formula } from '../data'
+import { COR_INSTITUICAO } from '../cores'
+import { Selo } from '../components/padrao'
 import { PageHeader } from '../layout/PageHeader'
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>
@@ -29,9 +31,9 @@ const ICONS: Record<Formula['icon'], Icon> = {
 /** Cabeçalho de bloco: filete à esquerda, título e uma linha dizendo o que vem abaixo. */
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <header className="border-l-2 border-ink pl-4">
-      <h2 className="text-lg font-bold tracking-[-0.015em] text-ink">{title}</h2>
-      <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-muted">{subtitle}</p>
+    <header>
+      <h2 className="text-titulo font-bold text-texto">{title}</h2>
+      <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{subtitle}</p>
     </header>
   )
 }
@@ -39,12 +41,12 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle: string })
 /** Razão escrita como fração: numerador sobre um traço, denominador embaixo. */
 function Fraction({ numerator, denominator, factor }: Pick<Formula, 'numerator' | 'denominator' | 'factor'>) {
   return (
-    <div className="flex items-center justify-center gap-2.5 rounded-md bg-paper px-4 py-5">
-      <div className="text-center font-mono text-[12px] leading-relaxed text-ink">
-        <span className="block border-b border-ink/40 px-2 pb-1">{numerator}</span>
+    <div className="flex items-center justify-center gap-2.5 rounded-controle bg-fundo px-4 py-5">
+      <div className="text-center text-apoio leading-relaxed text-texto">
+        <span className="block border-b border-borda-forte px-2 pb-1">{numerator}</span>
         <span className="block px-2 pt-1">{denominator}</span>
       </div>
-      {factor && <span className="font-mono text-[12px] text-muted">{factor}</span>}
+      {factor && <span className="text-apoio text-texto-sub">{factor}</span>}
     </div>
   )
 }
@@ -53,30 +55,23 @@ function DirectionBadge({ better }: { better: Formula['better'] }) {
   const isMax = better === 'max'
   const Arrow = isMax ? ArrowUpIcon : ArrowDownIcon
   return (
-    <span
-      className="inline-flex items-center gap-1 rounded-sm px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em]"
-      style={
-        isMax
-          ? { backgroundColor: 'var(--color-petrol-soft)', color: 'var(--color-petrol)' }
-          : { backgroundColor: 'var(--color-ember-soft)', color: '#a84b18' }
-      }
-    >
+    <Selo tom="medio" className="gap-1">
       <Arrow className="h-3 w-3" />
       {isMax ? 'maior é melhor' : 'menor é melhor'}
-    </span>
+    </Selo>
   )
 }
 
 function FormulaCard({ formula }: { formula: Formula }) {
   const Icon = ICONS[formula.icon]
   return (
-    <article className="flex flex-col rounded-lg border border-rule bg-surface p-5">
+    <article className="flex flex-col rounded-card border border-borda-card bg-superficie p-6">
       <div className="mb-4 flex items-start gap-2.5">
-        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-petrol" aria-hidden />
+        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primaria" aria-hidden />
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold leading-snug text-ink">{formula.name}</h3>
+          <h3 className="text-corpo font-semibold leading-snug text-texto">{formula.name}</h3>
           {formula.abbr && (
-            <p className="mt-0.5 font-mono text-[11px] text-muted">{formula.abbr}</p>
+            <p className="mt-0.5 text-apoio text-texto-sub">{formula.abbr}</p>
           )}
         </div>
       </div>
@@ -87,10 +82,10 @@ function FormulaCard({ formula }: { formula: Formula }) {
         factor={formula.factor}
       />
 
-      <p className="mt-4 text-[13px] leading-relaxed text-muted">{formula.meaning}</p>
+      <p className="mt-4 text-apoio leading-relaxed text-texto-sub">{formula.meaning}</p>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-rule-soft pt-3.5">
-        <span className="eyebrow">{formula.unit}</span>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-borda pt-4">
+        <span className="text-apoio text-texto-sub">{formula.unit}</span>
         <DirectionBadge better={formula.better} />
       </div>
     </article>
@@ -108,7 +103,7 @@ function BulletList({ items, color }: { items: string[]; color: string }) {
             style={{ backgroundColor: color }}
             aria-hidden
           />
-          <p className="text-[13px] leading-relaxed text-muted">{item}</p>
+          <p className="text-apoio leading-relaxed text-texto-sub">{item}</p>
         </li>
       ))}
     </ul>
@@ -123,17 +118,17 @@ export function Metodologia() {
   return (
     <>
       <PageHeader
-        eyebrow="Como ler os números"
+        rotulo="Como ler os números"
         title="Metodologia"
         subtitle="As contas, as escolhas por trás delas e o que este comparativo não consegue afirmar"
       />
-      <main className="mx-auto max-w-4xl space-y-10 px-6 py-8 pb-24 lg:px-10 lg:pb-10">
+      <main className="mx-auto max-w-4xl space-y-12 px-6 py-8 pb-24 lg:px-10 lg:pb-12">
         <Block>
           <SectionHeader
             title="Fórmulas"
             subtitle="Os nove indicadores calculados neste painel, com a definição exata usada, a unidade do resultado e o sentido da leitura."
           />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {FORMULAS.map((f) => (
               <FormulaCard key={f.name} formula={f} />
             ))}
@@ -148,22 +143,22 @@ export function Metodologia() {
           <div className="space-y-4">
             {ASSUMPTIONS.map((group) => {
               const color = group.institution
-                ? institutionById(group.institution).color
-                : 'var(--color-muted)'
+                ? COR_INSTITUICAO[group.institution]
+                : 'var(--texto-sub)'
               return (
-                <section key={group.title} className="rounded-lg border border-rule bg-surface p-5">
-                  <div className="mb-4 border-b border-rule-soft pb-3.5">
-                    <h3 className="flex items-center gap-2.5 text-sm font-semibold text-ink">
+                <section key={group.title} className="rounded-card border border-borda-card bg-superficie p-6">
+                  <div className="mb-4 border-b border-borda pb-3.5">
+                    <h3 className="flex items-center gap-2 text-corpo font-semibold text-texto">
                       {group.institution && (
                         <span
-                          className="h-3 w-0.5 rounded-full"
+                          className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: color }}
                           aria-hidden
                         />
                       )}
                       {group.title}
                     </h3>
-                    <p className="mt-1 text-[12px] leading-relaxed text-muted">{group.scope}</p>
+                    <p className="mt-1 text-apoio leading-relaxed text-texto-sub">{group.scope}</p>
                   </div>
                   <BulletList items={group.items} color={color} />
                 </section>
@@ -177,8 +172,8 @@ export function Metodologia() {
             title="Limitações"
             subtitle="O que este comparativo não consegue afirmar, e por quê."
           />
-          <section className="rounded-lg border border-rule bg-surface p-5">
-            <BulletList items={LIMITATIONS} color="var(--color-ember)" />
+          <section className="rounded-card border border-borda-card bg-superficie p-6">
+            <BulletList items={LIMITATIONS} color="var(--primaria)" />
           </section>
         </Block>
       </main>

@@ -25,6 +25,7 @@ import {
 } from '../data'
 import { formatNumber } from '../format'
 import { PageHeader } from '../layout/PageHeader'
+import { Cartao, CartaoGrafico, Info, Pilulas } from '../components/padrao'
 
 const REDE_NOTES: Record<InstitutionId, string> = {
   sicoob: 'Único dos três que divulga número de cooperados; municípios atendidos por BB e Itaú são estimados (ver metodologia).',
@@ -40,23 +41,12 @@ function InstitutionToggle({
   onChange: (id: InstitutionId) => void
 }) {
   return (
-    <div className="flex overflow-hidden rounded-md border border-rule">
-      {(['sicoob', 'bb', 'itau'] as const).map((id) => (
-        <button
-          key={id}
-          onClick={() => onChange(id)}
-          aria-pressed={value === id}
-          className="px-2.5 py-1 font-mono text-[11px] font-medium transition-colors"
-          style={
-            value === id
-              ? { backgroundColor: institutionById(id).color, color: '#fff' }
-              : { color: '#737373' }
-          }
-        >
-          {institutionById(id).shortName}
-        </button>
-      ))}
-    </div>
+    <Pilulas
+      rotulo="Instituição"
+      valor={value}
+      aoMudar={onChange}
+      opcoes={(['sicoob', 'bb', 'itau'] as const).map((id) => ({ valor: id, rotulo: institutionById(id).shortName }))}
+    />
   )
 }
 
@@ -98,40 +88,41 @@ function comparisonRowsFor(year: number): ComparisonRow[] {
 function Panel({
   title,
   note,
+  info,
   children,
   className = '',
   action,
 }: {
   title: string
   note?: string
+  info?: ReactNode
   children: ReactNode
   className?: string
   action?: ReactNode
 }) {
   return (
-    <section className={`rounded-lg border border-rule bg-surface p-5 ${className}`}>
-      <div className="mb-4 flex items-start justify-between gap-3">
+    <Cartao className={`p-6 ${className}`}>
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
-          {note && <p className="mt-1 text-[11px] leading-relaxed text-muted">{note}</p>}
+          <h2 className="flex items-center gap-2 text-corpo font-semibold text-texto">
+            {title}
+            {info && <Info titulo="Como ler">{info}</Info>}
+          </h2>
+          {note && <p className="mt-1 text-apoio text-texto-sub">{note}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
       {children}
-    </section>
+    </Cartao>
   )
 }
 
 function ChartPanel({ title, unit, children }: { title: string; unit: string; children: ReactNode }) {
   return (
-    <section className="rounded-lg border border-rule bg-surface p-5">
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
-        <span className="eyebrow shrink-0">{unit}</span>
-      </div>
+    <CartaoGrafico titulo={title} conclusao={unit}>
       <SeriesLegend />
       {children}
-    </section>
+    </CartaoGrafico>
   )
 }
 
@@ -148,7 +139,7 @@ export function PanoramaGeral() {
   return (
     <>
       <PageHeader
-        eyebrow={`Exercício ${year}`}
+        rotulo={`Exercício ${year}`}
         title="Comparativo de Indicadores Financeiros"
         subtitle="Sicoob, Banco do Brasil e Itaú Unibanco — três modelos de propriedade, os mesmos indicadores"
         actions={
@@ -160,7 +151,7 @@ export function PanoramaGeral() {
               id="ano"
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
-              className="tnum rounded-md border border-rule bg-surface px-3 py-2 font-mono text-sm font-medium text-ink"
+              className="h-11 cursor-pointer rounded-controle border border-borda-forte bg-superficie px-3 text-apoio font-semibold text-texto"
             >
               {YEARS.map((y) => (
                 <option key={y} value={y}>
@@ -170,7 +161,7 @@ export function PanoramaGeral() {
             </select>
             <button
               onClick={() => window.print()}
-              className="flex items-center gap-2 rounded-md bg-petrol px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#066b76]"
+              className="flex h-11 cursor-pointer items-center gap-2 rounded-controle bg-primaria px-4 text-apoio font-semibold text-sobre-primaria transition-colors hover:bg-primaria-forte"
             >
               Exportar
               <ArrowDownTrayIcon className="h-4 w-4" />
@@ -179,8 +170,8 @@ export function PanoramaGeral() {
         }
       />
 
-      <main className="space-y-5 px-6 py-6 pb-24 lg:px-10 lg:pb-8">
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <main className="space-y-6 px-6 py-8 pb-24 lg:px-10 lg:pb-12">
+        <section className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {INSTITUTIONS.map((inst) => (
             <InstitutionCard
               key={inst.id}
@@ -192,11 +183,11 @@ export function PanoramaGeral() {
           ))}
         </section>
 
-        <Panel title="Indicadores" note="Barra cheia = melhor desempenho no indicador.">
+        <Panel title="Indicadores" info="Barra cheia = melhor desempenho no indicador.">
           <IndicatorComparison rows={comparisonRowsFor(year)} data={RAW_DATA} />
         </Panel>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Panel
             title="Mapa de presença"
             note={`${formatNumber(snapshot.agencias)} ${snapshot.unitLabel} em ${formatNumber(snapshot.municipios)} municípios · ${snapshot.asOf}, ${snapshot.source}.`}
@@ -204,14 +195,14 @@ export function PanoramaGeral() {
           >
             <BrazilPresenceMap
               dataByUF={dataByUF}
-              color={institutionById(mapInstitution).color}
+              color="var(--primaria)"
               unitLabel={snapshot.unitLabel}
             />
           </Panel>
 
           <Panel
             title="Rede de atendimento"
-            note={REDE_NOTES[redeInstitution]}
+            info={REDE_NOTES[redeInstitution]}
             action={<InstitutionToggle value={redeInstitution} onChange={setRedeInstitution} />}
           >
             <PresenceHighlights items={highlights} />
@@ -219,8 +210,8 @@ export function PanoramaGeral() {
         </div>
 
         <div>
-          <p className="eyebrow mb-3">Séries históricas · {YEARS[0]}–{YEARS[YEARS.length - 1]}</p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <p className="rotulo mb-4">Séries históricas · {YEARS[0]}–{YEARS[YEARS.length - 1]}</p>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             <ChartPanel title="ROA" unit="% ao ano">
               <ROALineChart />
             </ChartPanel>

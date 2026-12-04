@@ -8,15 +8,11 @@ import {
   YAxis,
 } from 'recharts'
 import { INSTITUTIONS, RAW_DATA, YEARS, type NumericIndicatorKey } from '../data'
+import { COR_INSTITUICAO } from '../cores'
+import { Balao, GRAFICO, Legenda } from './padrao'
 
-const RULE = 'rgba(23,23,23,0.10)'
-const MUTED = '#737373'
-
-const AXIS_TICK = {
-  fontSize: 10,
-  fill: MUTED,
-  fontFamily: '"IBM Plex Mono", monospace',
-} as const
+const RULE = GRAFICO.grade
+const AXIS_TICK = GRAFICO.eixo
 
 function buildSeries(indicator: NumericIndicatorKey, scale: number, digits = 2) {
   return YEARS.map((year) => {
@@ -54,43 +50,20 @@ function ChartTooltip({
       INSTITUTIONS.findIndex((i) => i.shortName === b.name),
   )
   return (
-    <div className="rounded-md border border-rule bg-surface px-3 py-2 shadow-[0_4px_16px_rgba(23,23,23,0.08)]">
-      <p className="eyebrow mb-1.5">{label}</p>
-      <ul className="space-y-1">
-        {ordered.map((entry) => (
-          <li key={entry.name} className="flex items-center gap-2.5">
-            <span
-              className="h-0.5 w-3 shrink-0 rounded-full"
-              style={{ backgroundColor: entry.color }}
-            />
-            <span className="font-mono text-[11px] text-muted">{entry.name}</span>
-            <span className="tnum ml-auto font-mono text-[11px] font-semibold text-ink">
-              {Number(entry.value).toLocaleString('pt-BR')}
-              {suffix}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Balao
+      titulo={label}
+      linhas={ordered.map((entry) => ({
+        nome: entry.name,
+        cor: entry.color,
+        valor: `${Number(entry.value).toLocaleString('pt-BR')}${suffix}`,
+      }))}
+    />
   )
 }
 
-/** Legenda própria — a do Recharts não aceita a tipografia da identidade. */
+/** Legenda acima do gráfico, centralizada na linha. */
 export function SeriesLegend() {
-  return (
-    <ul className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-      {INSTITUTIONS.map((inst) => (
-        <li key={inst.id} className="flex items-center gap-1.5">
-          <span
-            className="h-0.5 w-3.5 rounded-full"
-            style={{ backgroundColor: inst.color }}
-            aria-hidden
-          />
-          <span className="font-mono text-[10px] text-muted">{inst.shortName}</span>
-        </li>
-      ))}
-    </ul>
-  )
+  return <Legenda itens={INSTITUTIONS.map((inst) => ({ nome: inst.shortName, cor: COR_INSTITUICAO[inst.id] }))} />
 }
 
 interface LineSeriesChartProps {
@@ -125,7 +98,7 @@ function LineSeriesChart({
           tickLine={false}
           axisLine={false}
           tickFormatter={(v) => `${Number(v).toLocaleString('pt-BR')}${valueSuffix}`}
-          width={46}
+          width={52}
         />
         <Tooltip
           cursor={{ stroke: RULE, strokeWidth: 1 }}
@@ -136,11 +109,11 @@ function LineSeriesChart({
             key={inst.id}
             type="monotone"
             dataKey={inst.shortName}
-            stroke={inst.color}
-            strokeWidth={2}
+            stroke={COR_INSTITUICAO[inst.id]}
+            strokeWidth={2.5}
             connectNulls
             dot={false}
-            activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }}
+            activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--superficie)' }}
           />
         ))}
       </LineChart>
