@@ -2,12 +2,15 @@
 // e tabelas-e-graficos.md). Cores, raios e tamanhos vêm das variáveis de src/tokens.css.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
-/* Cartão padrão: branco, borda gray-300 de 1 px, raio de 16 px, sem sombra. */
-export function Cartao({ children, className = '', destaque = false }: { children: ReactNode; className?: string; destaque?: boolean }) {
+export type Textura = 'pontos-a' | 'pontos-b' | 'pontos-c' | 'diagonal-a' | 'diagonal-b'
+
+/* Cartão padrão: fundo de cartão, borda de 1 px, raio de 12 px, sem sombra. O roxo (destaque) leva a diagonal A
+   salvo outra textura; as texturas seguem a regra de um cartão texturizado por linha (index.css, "Texturas"). */
+export function Cartao({ children, className = '', destaque = false, textura }: { children: ReactNode; className?: string; destaque?: boolean; textura?: Textura }) {
+  const tex = textura ?? (destaque ? 'diagonal-a' : undefined)
   return (
     <div
-      className={`rounded-card border ${destaque ? 'border-destaque bg-destaque text-sobre-destaque' : 'border-borda-card bg-superficie'} ${className}`}
-      style={destaque ? { backgroundImage: 'var(--textura-destaque)' } : undefined}
+      className={`rounded-card border ${destaque ? 'border-destaque bg-destaque text-sobre-destaque' : 'border-borda-card bg-superficie'} ${tex ? `textura-${tex}` : ''} ${className}`}
     >
       {children}
     </div>
@@ -117,6 +120,7 @@ export function Kpi({
   detalhe,
   destaque = false,
   info,
+  textura,
 }: {
   rotulo: ReactNode
   valor: ReactNode
@@ -125,9 +129,10 @@ export function Kpi({
   detalhe?: ReactNode
   destaque?: boolean
   info?: ReactNode
+  textura?: Textura
 }) {
   return (
-    <Cartao destaque={destaque} className="flex flex-col p-6">
+    <Cartao destaque={destaque} textura={textura} className="flex flex-col p-6">
       <p className={`flex items-center gap-2 font-mono text-micro font-semibold uppercase ${destaque ? 'text-sobre-destaque-2' : 'text-texto-sub'}`}>
         {rotulo}
         {info && <Info titulo="Como ler">{info}</Info>}
@@ -232,7 +237,7 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem,
 export const GRAFICO = {
   grade: 'var(--cinza-200)',
   eixo: { fontSize: 12, fill: 'var(--texto-sub)', fontFamily: 'IBM Plex Mono, ui-monospace, monospace' },
-  series: ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)', 'var(--serie-4)'],
+  series: ['var(--categoria-1)', 'var(--categoria-2)', 'var(--categoria-3)', 'var(--serie-2)'],
   primaria: 'var(--primaria)',
   legenda: { verticalAlign: 'top', align: 'center', iconType: 'circle', iconSize: 8, wrapperStyle: { fontSize: 'var(--tam-micro)', paddingBottom: 8, color: 'var(--texto-sub)' } },
 } as const
@@ -294,7 +299,7 @@ export function TituloPagina({ numero, titulo, selo, subtitulo, acoes }: { numer
   return (
     <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="font-serif text-titulo-pagina font-bold text-texto">
+        <h1 className="text-titulo-pagina font-bold text-texto">
           {numero != null && <span className="text-primaria">{numero}&nbsp;&nbsp;</span>}
           {titulo}
           {selo && <Selo className="ml-3 align-middle">{selo}</Selo>}

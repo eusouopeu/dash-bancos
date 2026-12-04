@@ -20,7 +20,7 @@ export function PageHeader({ title, subtitle, meta, rotulo, actions }: PageHeade
     <div className="flex flex-wrap items-end justify-between gap-4 border-b border-borda bg-barra px-6 pb-6 pt-8 lg:px-10">
       <div className="min-w-0">
         {rotulo && <p className="titulo-especial mb-2">{rotulo}</p>}
-        <h1 className="font-serif text-titulo-pagina font-bold text-texto">
+        <h1 className="text-titulo-pagina font-bold text-texto">
           {numero > 0 && <span className="text-primaria">{numero}&nbsp;&nbsp;</span>}
           {title}
         </h1>

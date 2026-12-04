@@ -41,7 +41,7 @@ export function FontesDeDados() {
       />
       <main className="mx-auto max-w-4xl space-y-12 px-6 py-8 pb-24 lg:px-10 lg:pb-12">
         <header>
-          <h2 className="font-serif text-titulo font-bold text-texto">Fontes de dados</h2>
+          <h2 className="text-titulo font-bold text-texto">Fontes de dados</h2>
           <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">
             Todo número deste painel vem de um dos documentos abaixo. As referências seguem a ABNT
             NBR 6023:2018 e estão agrupadas pela instituição de origem.

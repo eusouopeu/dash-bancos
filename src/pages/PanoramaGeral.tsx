@@ -172,9 +172,10 @@ export function PanoramaGeral() {
 
       <main className="space-y-6 px-6 py-8 pb-24 lg:px-10 lg:pb-12">
         <section className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {INSTITUTIONS.map((inst) => (
+          {INSTITUTIONS.map((inst, i) => (
             <InstitutionCard
               key={inst.id}
+              textura={i === 0 ? 'pontos-a' : undefined}
               institution={inst}
               latest={tryDataFor(inst.id, year)}
               year={year}

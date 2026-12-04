@@ -119,7 +119,7 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                     ) : (
                       <span className="relative h-4 flex-1 overflow-hidden rounded-marca bg-cinza-200">
                         <span
-                          className="absolute inset-y-0 left-0 rounded-marca transition-[width] duration-500 ease-out"
+                          className={`absolute inset-y-0 left-0 rounded-marca transition-[width] duration-500 ease-out ${isBest ? 'barra-riscos' : ''}`}
                           style={{ width: `${width}%`, backgroundColor: COR_INSTITUICAO[inst.id] }}
                         />
                       </span>

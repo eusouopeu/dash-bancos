@@ -1,7 +1,7 @@
 import type { Institution, YearData } from '../data'
 import { formatBRLBillions, formatNumber } from '../format'
 import { COR_INSTITUICAO } from '../cores'
-import { Cartao } from './padrao'
+import { Cartao, type Textura } from './padrao'
 
 interface InstitutionCardProps {
   institution: Institution
@@ -26,9 +26,9 @@ function Reais({ milhoes }: { milhoes: number }) {
 }
 
 /* Indicador da instituição: rótulo, nome, número-chave (ativos totais) e o detalhe abaixo. */
-export function InstitutionCard({ institution, latest, year, agencias }: InstitutionCardProps) {
+export function InstitutionCard({ institution, latest, year, agencias, textura }: InstitutionCardProps & { textura?: Textura }) {
   return (
-    <Cartao className="flex flex-col p-6 @container">
+    <Cartao textura={textura} className="flex flex-col p-6 @container">
       <p className="rotulo flex items-center gap-2">
         <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: COR_INSTITUICAO[institution.id] }} />
         {institution.category}
