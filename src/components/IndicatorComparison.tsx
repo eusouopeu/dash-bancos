@@ -1,7 +1,7 @@
 import { INSTITUTIONS, type NumericIndicatorKey, type YearData } from '../data'
 import { formatPercent } from '../format'
 import { COR_INSTITUICAO } from '../cores'
-import { Info } from './padrao'
+import { Cartao, Info } from './padrao'
 
 export interface ComparisonRow {
   label: string
@@ -53,13 +53,13 @@ const INDICATOR_INFO: Record<
 }
 
 /**
- * Régua comparativa: cada indicador vira três barras proporcionais, para que a distância
+ * Régua comparativa: cada indicador vira um cartão com três barras proporcionais, para que a distância
  * entre as instituições seja visível — não apenas legível. A barra vencedora é marcada
  * conforme a direção do indicador (maior ROE é bom; maior inadimplência não é).
  */
 export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
   return (
-    <div className="divide-y divide-borda">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {rows.map((row) => {
         const values = INSTITUTIONS.map((inst) => ({
           inst,
@@ -85,8 +85,8 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
         const info = INDICATOR_INFO[row.key as keyof typeof INDICATOR_INFO]
 
         return (
-          <div key={row.key} className="py-4 first:pt-0 last:pb-0">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <Cartao key={row.key} className="p-6">
+            <div className="mb-3">
               <h3 className="flex items-center gap-2 text-chamada font-semibold text-texto">
                 <span>
                   {row.label} <span className="font-normal text-texto-sub">· {row.year}</span>
@@ -96,11 +96,12 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                   <span className="mt-1 block">{info.formula}</span>
                   <span className="mt-2 block">{info.explanation}</span>
                   {row.hint && <span className="mt-2 block">{row.hint}</span>}
+                  <span className="mt-2 block">Barra cheia = melhor desempenho no indicador.</span>
                 </Info>
               </h3>
-              <span className="shrink-0 font-mono text-micro text-texto-sub">
+              <p className="mt-1 font-mono text-micro text-texto-sub">
                 {row.better === 'max' ? 'maior é melhor' : 'menor é melhor'}
-              </span>
+              </p>
             </div>
 
             <ul className="space-y-2">
@@ -139,7 +140,7 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                 )
               })}
             </ul>
-          </div>
+          </Cartao>
         )
       })}
     </div>

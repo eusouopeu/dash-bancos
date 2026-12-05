@@ -87,15 +87,15 @@ function comparisonRowsFor(year: number): ComparisonRow[] {
 
 function Panel({
   title,
-  note,
   info,
+  infoTitulo = 'Como ler',
   children,
   className = '',
   action,
 }: {
   title: string
-  note?: string
   info?: ReactNode
+  infoTitulo?: string
   children: ReactNode
   className?: string
   action?: ReactNode
@@ -106,9 +106,8 @@ function Panel({
         <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-chamada font-semibold text-texto">
             {title}
-            {info && <Info titulo="Como ler">{info}</Info>}
+            {info && <Info titulo={infoTitulo}>{info}</Info>}
           </h2>
-          {note && <p className="mt-1 text-micro text-texto-sub">{note}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
@@ -184,14 +183,16 @@ export function PanoramaGeral() {
           ))}
         </section>
 
-        <Panel title="Indicadores" info="Barra cheia = melhor desempenho no indicador.">
+        <section>
+          <h2 className="titulo-especial mb-4">Indicadores</h2>
           <IndicatorComparison rows={comparisonRowsFor(year)} data={RAW_DATA} />
-        </Panel>
+        </section>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Panel
             title="Mapa de presença"
-            note={`${formatNumber(snapshot.agencias)} ${snapshot.unitLabel} em ${formatNumber(snapshot.municipios)} municípios · ${snapshot.asOf}, ${snapshot.source}.`}
+            infoTitulo="Sobre os dados"
+            info={`${formatNumber(snapshot.agencias)} ${snapshot.unitLabel} em ${formatNumber(snapshot.municipios)} municípios · ${snapshot.asOf}, ${snapshot.source}.`}
             action={<InstitutionToggle value={mapInstitution} onChange={setMapInstitution} />}
           >
             <BrazilPresenceMap
