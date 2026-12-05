@@ -29,7 +29,7 @@ function Reais({ milhoes }: { milhoes: number }) {
 export function InstitutionCard({ institution, latest, year, agencias, textura }: InstitutionCardProps & { textura?: Textura }) {
   return (
     <Cartao textura={textura} className="flex flex-col p-6 @container">
-      <p className="rotulo flex items-center gap-2">
+      <p className="rotulo rotulo-barra flex items-center gap-2">
         <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: COR_INSTITUICAO[institution.id] }} />
         {institution.category}
       </p>

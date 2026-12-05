@@ -66,14 +66,14 @@ function FormulaCard({ formula }: { formula: Formula }) {
   const Icon = ICONS[formula.icon]
   return (
     <article className="flex flex-col rounded-card border border-borda-card bg-superficie p-6">
-      <div className="mb-4 flex items-start gap-2.5">
-        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primaria" aria-hidden />
+      <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-chamada font-semibold leading-snug text-texto">{formula.name}</h3>
           {formula.abbr && (
             <p className="mt-0.5 font-mono text-micro text-texto-sub">{formula.abbr}</p>
           )}
         </div>
+        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primaria" aria-hidden />
       </div>
 
       <Fraction

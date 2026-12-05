@@ -46,11 +46,9 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <>
       <div className="mb-9 flex items-start justify-between gap-2 px-1">
         <div>
-        <p className="rotulo">Análise comparativa</p>
-        <p className="mt-2 text-corpo font-semibold leading-tight text-texto">
-          Três modelos de
-          <br />
-          propriedade bancária
+        <p className="rotulo rotulo-barra">Análise comparativa</p>
+        <p className="mt-2 text-titulo font-bold leading-tight text-texto">
+          Cooperativas financeiras como modelo bancário
         </p>
         <p className="mt-2 font-mono text-micro text-texto-sub">2022 — 2025</p>
         </div>

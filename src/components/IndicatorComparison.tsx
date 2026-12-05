@@ -98,7 +98,8 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
                 <Info titulo={`O que é ${row.label}`}>
                   <span className="block text-apoio font-semibold text-texto">Fórmula</span>
                   <span className="mt-1 block">{info.formula}</span>
-                  <span className="mt-2 block">{info.explanation}</span>
+                  <span className="mt-3 block text-apoio font-semibold text-texto">Interpretação</span>
+                  <span className="mt-1 block">{info.explanation}</span>
                   {row.hint && <span className="mt-2 block">{row.hint}</span>}
                   <span className="mt-2 block">Barra cheia = melhor desempenho no indicador.</span>
                 </Info>
