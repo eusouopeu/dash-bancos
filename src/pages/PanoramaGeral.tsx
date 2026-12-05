@@ -101,7 +101,7 @@ function Panel({
   action?: ReactNode
 }) {
   return (
-    <Cartao className={`p-6 ${className}`}>
+    <Cartao className={`flex flex-col p-6 ${className}`}>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-chamada font-semibold text-texto">
@@ -188,28 +188,31 @@ export function PanoramaGeral() {
           <IndicatorComparison rows={comparisonRowsFor(year)} data={RAW_DATA} />
         </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Panel
-            title="Mapa de presença"
-            infoTitulo="Sobre os dados"
-            info={`${formatNumber(snapshot.agencias)} ${snapshot.unitLabel} em ${formatNumber(snapshot.municipios)} municípios · ${snapshot.asOf}, ${snapshot.source}.`}
-            action={<InstitutionToggle value={mapInstitution} onChange={setMapInstitution} />}
-          >
-            <BrazilPresenceMap
-              dataByUF={dataByUF}
-              color="var(--primaria)"
-              unitLabel={snapshot.unitLabel}
-            />
-          </Panel>
+        <section>
+          <h2 className="titulo-especial mb-4">Distribuição e atendimento</h2>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Panel
+              title="Mapa de presença"
+              infoTitulo="Sobre os dados"
+              info={`${formatNumber(snapshot.agencias)} ${snapshot.unitLabel} em ${formatNumber(snapshot.municipios)} municípios · ${snapshot.asOf}, ${snapshot.source}.`}
+              action={<InstitutionToggle value={mapInstitution} onChange={setMapInstitution} />}
+            >
+              <BrazilPresenceMap
+                dataByUF={dataByUF}
+                color="var(--primaria)"
+                unitLabel={snapshot.unitLabel}
+              />
+            </Panel>
 
-          <Panel
-            title="Rede de atendimento"
-            info={REDE_NOTES[redeInstitution]}
-            action={<InstitutionToggle value={redeInstitution} onChange={setRedeInstitution} />}
-          >
-            <PresenceHighlights items={highlights} />
-          </Panel>
-        </div>
+            <Panel
+              title="Rede de atendimento"
+              info={REDE_NOTES[redeInstitution]}
+              action={<InstitutionToggle value={redeInstitution} onChange={setRedeInstitution} />}
+            >
+              <PresenceHighlights items={highlights} />
+            </Panel>
+          </div>
+        </section>
 
         <div>
           <p className="titulo-especial mb-4">Séries históricas · {YEARS[0]}–{YEARS[YEARS.length - 1]}</p>
