@@ -17,7 +17,7 @@ export function PageHeader({ title, subtitle, meta, rotulo, actions }: PageHeade
   const { pathname } = useLocation()
   const numero = ROTAS.indexOf(pathname) + 1
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-borda bg-barra px-6 pb-6 pt-8 lg:px-10">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-borda bg-barra pb-6 pl-6 pr-16 pt-8 lg:pl-10 lg:pr-20">
       <div className="min-w-0">
         {rotulo && <p className="titulo-especial mb-2">{rotulo}</p>}
         <h1 className="text-titulo-pagina font-bold text-texto">

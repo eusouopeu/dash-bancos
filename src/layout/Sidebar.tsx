@@ -1,13 +1,15 @@
 import {
+  Bars3Icon,
   BookOpenIcon,
   ClipboardDocumentListIcon,
   HomeIcon,
   LinkIcon,
+  MapIcon,
+  PresentationChartLineIcon,
 } from '@heroicons/react/24/outline'
 import { NavLink } from 'react-router-dom'
 import { INSTITUTIONS } from '../data'
 import { COR_INSTITUICAO } from '../cores'
-import { ThemeToggle } from './ThemeToggle'
 
 export interface NavItem {
   label: string
@@ -24,11 +26,10 @@ interface NavSection {
 export const SECTIONS: NavSection[] = [
   {
     title: 'Visão geral',
-    items: [{ label: 'Panorama geral', to: '/', icon: HomeIcon, end: true }],
-  },
-  {
-    title: 'Comparação',
     items: [
+      { label: 'Panorama geral', to: '/', icon: HomeIcon, end: true },
+      { label: 'Distribuição e atendimento', to: '/distribuicao-e-atendimento', icon: MapIcon },
+      { label: 'Séries históricas', to: '/series-historicas', icon: PresentationChartLineIcon },
       { label: 'Tabela de indicadores', to: '/tabela-de-indicadores', icon: ClipboardDocumentListIcon },
     ],
   },
@@ -41,10 +42,23 @@ export const SECTIONS: NavSection[] = [
   },
 ]
 
-export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+/* Barra lateral do desktop. Recolhida, mostra só os ícones, com o nome em dica ao passar o mouse. */
+export function SidebarContent({ recolhida = false, alternar }: { recolhida?: boolean; alternar?: () => void }) {
   return (
     <>
-      <div className="mb-9 flex items-start justify-between gap-2 px-1">
+      {alternar && (
+        <button
+          type="button"
+          onClick={alternar}
+          aria-expanded={!recolhida}
+          aria-label={recolhida ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
+          title={recolhida ? 'Abrir a barra lateral' : 'Recolher a barra lateral'}
+          className="toque mb-6 flex h-controle w-controle shrink-0 cursor-pointer items-center justify-center rounded-controle text-texto-sub transition-colors hover:bg-borda/60 hover:text-texto"
+        >
+          <Bars3Icon className="h-5 w-5" aria-hidden />
+        </button>
+      )}
+      <div className={`mb-9 px-1 ${recolhida ? 'hidden' : ''}`}>
         <div>
         <p className="rotulo rotulo-barra">Análise comparativa</p>
         <p className="mt-2 text-titulo font-bold leading-tight text-texto">
@@ -52,22 +66,22 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </p>
         <p className="mt-2 font-mono text-micro text-texto-sub">2022 — 2025</p>
         </div>
-        <ThemeToggle />
       </div>
 
       <nav className="flex flex-1 flex-col gap-7">
         {SECTIONS.map((section) => (
           <div key={section.title}>
-            <p className="rotulo rotulo-barra mb-2 px-1">{section.title}</p>
+            <p className={`rotulo rotulo-barra mb-2 px-1 ${recolhida ? 'sr-only' : ''}`}>{section.title}</p>
             <ul className="space-y-0.5">
               {section.items.map((item) => (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
                     end={item.end}
-                    onClick={onNavigate}
+                    title={recolhida ? item.label : undefined}
+                    aria-label={recolhida ? item.label : undefined}
                     className={({ isActive }) =>
-                      `group flex min-h-controle items-center gap-2 rounded-controle border px-controle-x py-1 text-apoio transition-colors ${
+                      `group flex min-h-controle items-center gap-2 rounded-controle border py-1 text-apoio transition-colors ${recolhida ? 'justify-center px-0' : 'px-controle-x'} ${
                         isActive
                           ? "relative border-transparent bg-aba-ativa font-semibold text-primaria-forte before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-primaria before:content-['']"
                           : 'border-transparent font-medium text-texto-2 hover:bg-borda/60 hover:text-texto'
@@ -79,7 +93,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                         <item.icon
                           className={`h-4.5 w-4.5 ${isActive ? 'text-primaria' : 'text-texto-sub group-hover:text-texto'}`}
                         />
-                        {item.label}
+                        {!recolhida && item.label}
                       </>
                     )}
                   </NavLink>
@@ -90,7 +104,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </nav>
 
-      <div className="mt-8 border-t border-borda pt-4">
+      <div className={`mt-8 border-t border-borda pt-4 ${recolhida ? 'hidden' : ''}`}>
         <p className="rotulo rotulo-barra mb-2 px-1">Legenda</p>
         <ul className="space-y-1.5 px-1">
           {INSTITUTIONS.map((inst) => (
@@ -109,10 +123,14 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-export function Sidebar() {
+export function Sidebar({ recolhida, alternar }: { recolhida: boolean; alternar: () => void }) {
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-borda bg-barra px-4 py-8 lg:flex">
-      <SidebarContent />
+    <aside
+      className={`no-print sticky top-0 hidden h-screen shrink-0 flex-col overflow-y-auto border-r border-borda bg-barra py-6 transition-[width] duration-200 lg:flex ${
+        recolhida ? 'w-16 items-center px-2' : 'w-64 px-4'
+      }`}
+    >
+      <SidebarContent recolhida={recolhida} alternar={alternar} />
     </aside>
   )
 }

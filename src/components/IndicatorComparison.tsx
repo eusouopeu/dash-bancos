@@ -1,7 +1,7 @@
 import { INSTITUTIONS, type NumericIndicatorKey, type YearData } from '../data'
 import { formatPercent } from '../format'
 import { COR_INSTITUICAO } from '../cores'
-import { Cartao, Info } from './padrao'
+import { Cartao, Info, type Textura } from './padrao'
 
 export interface ComparisonRow {
   label: string
@@ -14,6 +14,9 @@ export interface ComparisonRow {
   format?: 'percent' | 'index'
   hint?: string
 }
+
+/* Textura: um cartão por linha da grade de duas colunas, alternando lado e variação do pontilhado. */
+const TEXTURAS: (Textura | undefined)[] = ['pontos-b', undefined, undefined, 'pontos-c', 'pontos-a', undefined]
 
 interface IndicatorComparisonProps {
   rows: ComparisonRow[]
@@ -60,7 +63,7 @@ const INDICATOR_INFO: Record<
 export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {rows.map((row) => {
+      {rows.map((row, i) => {
         const values = INSTITUTIONS.map((inst) => ({
           inst,
           value: data.find((d) => d.institution === inst.id && d.year === row.year)?.[row.key],
@@ -85,7 +88,7 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
         const info = INDICATOR_INFO[row.key as keyof typeof INDICATOR_INFO]
 
         return (
-          <Cartao key={row.key} className="p-6">
+          <Cartao key={row.key} textura={TEXTURAS[i]} className="p-6">
             <div className="mb-3">
               <h3 className="flex items-center gap-2 text-chamada font-semibold text-texto">
                 {/* Sigla no tamanho do título; explicação da sigla e ano menores, na cor fraca. */}

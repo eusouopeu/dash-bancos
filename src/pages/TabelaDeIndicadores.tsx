@@ -118,7 +118,7 @@ function YearTable({ year }: { year: number }) {
         <h2 className="rotulo">Exercício {year}</h2>
         <button
           onClick={() => downloadCsv(year, rows)}
-          className="toque no-print flex h-controle cursor-pointer items-center gap-2 rounded-controle border border-borda-forte bg-superficie px-controle-x text-apoio font-semibold text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
+          className="toque no-print flex h-controle cursor-pointer items-center gap-2 rounded-controle bg-primaria px-controle-x text-apoio font-semibold text-sobre-primaria transition-colors hover:bg-primaria-forte"
         >
           <ArrowDownTrayIcon className="h-4 w-4" />
           Baixar CSV
