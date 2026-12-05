@@ -88,11 +88,15 @@ export function IndicatorComparison({ rows, data }: IndicatorComparisonProps) {
           <Cartao key={row.key} className="p-6">
             <div className="mb-3">
               <h3 className="flex items-center gap-2 text-chamada font-semibold text-texto">
+                {/* Sigla no tamanho do título; explicação da sigla e ano menores, na cor fraca. */}
                 <span>
-                  {row.label} <span className="font-normal text-texto-sub">· {row.year}</span>
+                  {row.label.split(' — ')[0]}{' '}
+                  <span className="text-apoio font-normal text-texto-sub">
+                    {row.label.includes(' — ') && <>— {row.label.split(' — ').slice(1).join(' — ')} </>}· {row.year}
+                  </span>
                 </span>
                 <Info titulo={`O que é ${row.label}`}>
-                  <span className="block font-semibold text-texto">Fórmula</span>
+                  <span className="block text-apoio font-semibold text-texto">Fórmula</span>
                   <span className="mt-1 block">{info.formula}</span>
                   <span className="mt-2 block">{info.explanation}</span>
                   {row.hint && <span className="mt-2 block">{row.hint}</span>}
