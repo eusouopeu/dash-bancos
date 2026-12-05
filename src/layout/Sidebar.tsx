@@ -69,10 +69,10 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     end={item.end}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `group flex items-center gap-2 rounded-controle border px-3 py-2 text-apoio transition-colors ${
+                      `group flex min-h-controle items-center gap-2 rounded-controle border px-controle-x py-1 text-apoio transition-colors ${
                         isActive
-                          ? 'border-borda-forte bg-superficie font-semibold text-texto'
-                          : 'border-transparent font-medium text-texto-sub hover:bg-fundo hover:text-texto'
+                          ? "relative border-transparent bg-aba-ativa font-semibold text-primaria-forte before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-primaria before:content-['']"
+                          : 'border-transparent font-medium text-texto-2 hover:bg-borda/60 hover:text-texto'
                       }`
                     }
                   >

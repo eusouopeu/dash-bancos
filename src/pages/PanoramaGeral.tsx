@@ -151,7 +151,7 @@ export function PanoramaGeral() {
               id="ano"
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
-              className="h-11 cursor-pointer rounded-controle border border-borda-forte bg-superficie px-3 text-apoio font-semibold text-texto"
+              className="h-controle cursor-pointer rounded-controle border border-borda-forte bg-superficie px-controle-x text-campo font-semibold text-texto"
             >
               {YEARS.map((y) => (
                 <option key={y} value={y}>
@@ -161,7 +161,7 @@ export function PanoramaGeral() {
             </select>
             <button
               onClick={() => window.print()}
-              className="flex h-11 cursor-pointer items-center gap-2 rounded-controle bg-primaria px-4 text-apoio font-semibold text-sobre-primaria transition-colors hover:bg-primaria-forte"
+              className="toque flex h-controle cursor-pointer items-center gap-2 rounded-controle bg-primaria px-controle-x text-apoio font-semibold text-sobre-primaria transition-colors hover:bg-primaria-forte"
             >
               Exportar
               <ArrowDownTrayIcon className="h-4 w-4" />
